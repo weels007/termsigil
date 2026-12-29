@@ -1,0 +1,4 @@
+genlayer-py==0.20.0rc1
+genlayer-test==0.31.0rc1
+genvm-linter==0.12.0rc1
+pytest>=8.0.0

@@ -131,51 +131,78 @@ or undetermined check leaves no stuck state.
 
 ## Testing
 
-- `genvm-lint check contracts/termsigil.py --json` (genvm-linter
-  0.12.0-rc.1): clean — `{"ok":true,"lint":{"ok":true,"passed":3},
-  "validate":{"ok":true,"contract":"Termsigil","methods":17,
-  "view_methods":13,"write_methods":4,"ctor_params":0}}`. (The E014
-  `@gl.storage.allow` false positive documented in the genvm-lint skill
-  did not appear with this linter version.)
-- Direct-mode tests (`tests/direct/`, genlayer-test 0.31.0rc1,
-  `GENVM_VERSION=v0.6.0-rc14`, double-`json.dumps` LLM mocks): state,
-  access control, URL tricks, duplicate registration, baseline revisions,
-  happy material/no-material checks, malformed/off-enum/contradictory LLM
-  rejection, fetch-failure/truncated/HTML-only handling with
-  undetermined-then-retry, per-watch indexing and wrong-record correlation,
-  validator replay (agreement, summary-wording and category-order
-  tolerance; disagreement on severity, category set, material decision,
-  evidence fingerprint; leader-error paths), and adversarial injection in
-  page and baseline. **Result: 76 passed, 0 failed (2026-12-29, local direct mode)**
-- Integration test (`tests/integration/test_termsigil_e2e.py`): fee-aware
-  gltest (estimates fees, passes
-  `distribution`/`messageAllocations`/`feeValue`, asserts
-  `tx_execution_succeeded`) covering deploy + register + check + read by
-  `verdict_id` in three transactions. **Result (2026-12-29): passed on
-  GLSim with installed web/LLM mocks, and passed on StudioNet with real
-  GenVM consensus** — test deployment (throwaway account, not the owner's)
-  `0xB35cD589E70fCa1c8e3dB3ecDf57f71Fbc55E8D6` (renamed-contract redeploy),
-  register tx `0x6b7698df91ebae413fdfd45b5df48c3af27211def03da0a9303e72cea4108824`,
-  check tx `0x6a32a10dee43d29b48695c0acce4a0e9240a84b9a1fd64cd03ea3c254560c63c`,
-  verdict_id 1 read back: material_change=false, severity NONE, categories
-  [], evidence fingerprint
+Four explicit suites, plus lint and frontend rule tests. Direct and
+adversarial run offline in direct mode (mocked web/LLM); integration and
+e2e run live against StudioNet with real GenVM consensus, fee-aware
+writes (estimates quoted from the network,
+`distribution`/`messageAllocations`/`feeValue` passed through), and
+`tx_execution_succeeded` + ACCEPTED -> FINALIZED asserted on every write.
+Shared direct-mode fixtures live in `tests/conftest.py`; shared live
+helpers (signing account, fees, lifecycle assertions) in
+`tests/live_support.py`. Live suites sign with the dedicated funded
+StudioNet test wallet when its key file exists outside the repo
+(`TERMSIGIL_TEST_WALLET_FILE`, else `../.private/test-wallet.json`),
+otherwise a throwaway gltest account; the key is never committed.
+
+| Suite | Path | Covers | Result (2026-12-29) |
+|:--|:--|:--|:--|
+| Lint | `contracts/termsigil.py` | genvm-linter 0.12.0-rc.1 | clean: `{"ok":true,"lint":{"ok":true,"passed":3},"validate":{"ok":true,"contract":"Termsigil","methods":17,"view_methods":13,"write_methods":4,"ctor_params":0}}` |
+| Direct | `tests/direct/` | Core state/check/validator: registration + fingerprint commit, validation boundaries, URL validation, duplicates, baseline revisions, pause/resume, views, material/no-material checks, malformed/off-enum/contradictory LLM rejection, fetch-failure/truncated/HTML-only handling with undetermined-then-retry, per-watch indexing, validator replay per bound field + leader-error paths | **72 passed** |
+| Adversarial | `tests/adversarial/` | Injection in page, baseline, watch name, and via baseline update (delimiter neutralization; fake verdicts never stored; summary injection advisory-only); SSRF/private-IP/CGNAT/multicast/credential/fragment/control-char/encoded URL tricks; duplicate collisions (case, whitespace, sibling update); unauthorized update/pause/resume, checker privilege-escalation; malformed LLM variants + retry; truncated-at-cap+1 + retry; interleaved cross-selection; validator severity/category disagreement | **49 passed** |
+| Integration | `tests/integration/` | Method-level live StudioNet: fresh deploy, empty-registry views, `register_watch`, `get_watch_count`/`get_watch`/`get_latest_verdict`, `check_watch`, read-back by `verdict_id`, per-watch index | **1 passed, live** (evidence below) |
+| E2E | `tests/e2e/` | Full user journey live: deploy -> register real IANA policy watch -> check -> verdict FINALIZED -> guard read path (`get_latest_verdict` + by-ID, as Guard Check does) -> owner `update_baseline` archiving revision 1 -> re-check -> verdict 2 by ID, history preserved | **1 passed, live** (evidence below) |
+| Frontend | `frontend-tests/` | Pure-rule unit tests (`npm run test:frontend`); typecheck/build clean; 28/28 headless-browser checks, zero console errors | **13/13 passed** |
+
+Direct + adversarial total: **121 passed, 0 failed** (genlayer-test
+0.31.0rc1, `GENVM_VERSION=v0.6.0-rc14`, double-`json.dumps` LLM mocks).
+CI (`.github/workflows/ci.yml`) runs lint + direct + adversarial +
+frontend on push/PR; integration/e2e are manual live runs (fee-bearing).
+
+Live evidence (2026-12-29, StudioNet, dedicated test wallet
+`0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b`, every tx ACCEPTED ->
+FINALIZED with successful execution):
+
+- Integration: fresh contract
+  `0xe077958C44C23BB1D49E1E31F24771e6d2e9A40A`; deploy tx
+  `0x1e10da91f92cc3289aab761e8227acd68d24aafc3590d6ff1f5264a10d89600d`,
+  register tx
+  `0x0f0abe45c6c4b5d77d5fbadd0116f38eb3e69068d7619005eedf669f1c62f778`,
+  check tx
+  `0x0fc8cd290aa19558558b7a7d4547babb6dd524fc03982257a0e8f2780e33fd3a`;
+  verdict_id 1 read back: material_change=false, severity NONE,
+  categories [], evidence fingerprint
   `6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0`.
+- E2E: fresh contract `0x28b017983a4C6D1E4DEfDd21D21fA7a3e8E256fB`;
+  deploy tx
+  `0x16a241989b652349de2c658f1046fb572b77b2c2d35cfe963bef37f920914117`,
+  register tx
+  `0x9634706a62be51c433b63dafbcecbd510c6d6ed8fcd7e76bcd244acf31b5bef9`,
+  check tx
+  `0xae6a2ae0db6087af1524150fe4ba5947aecf35c5954a74254318c77f06664f4d`
+  (verdict 1: NONE, baseline revision 1), update_baseline tx
+  `0xe8619496fa5de637e5e3c6db3f2be300e90d67d190e65adc50b0be70eb7299fb`
+  (revision 1 archived, revision 2 current), re-check tx
+  `0x5491fe483c8f481fa59df58ea9c89eb4b4a869274a41495fce46f9ee6988fa3b`
+  (verdict 2: NONE, baseline revision 2, read back by ID; verdict 1
+  history unchanged).
 
-- Frontend: `npm run typecheck` and `npm run build` clean; 13/13
-  pure-rule unit tests (`npm run test:frontend`); headless-browser pass
-  (28/28 checks, zero console errors) against the built app reading the
-  live contract. Real-wallet e2e (`scripts/real-wallet-e2e.mjs`, dedicated
-  test wallet funded from the Studionet faucet `sim_fundAccount`):
-  deployed the canonical contract below via the same genlayer-js write
-  path the frontend uses, registered the IANA watch, ran `check_watch`
-  ACCEPTED → FINALIZED, and read verdict #1 back by ID (NONE). Browser-
-  extension signing itself still needs one manual cycle in a real wallet.
+Earlier evidence retained: the previous integration test also passed on
+GLSim with installed web/LLM mocks (disclosed as mocked) and on StudioNet
+(test deployment `0xB35cD589E70fCa1c8e3dB3ecDf57f71Fbc55E8D6`). Real-wallet
+e2e (`scripts/real-wallet-e2e.mjs`) deployed the canonical contract below
+via the frontend's genlayer-js write path; browser-extension signing
+itself still needs one manual cycle in a real wallet.
 
-Run direct tests:
+Run the suites:
 
 ```bash
-GENVM_VERSION=v0.6.0-rc14 pytest tests/direct/ -q
-gltest tests/integration/ -v -s --network studionet   # fee-bearing
+pip install -r requirements.txt
+genvm-lint check contracts/termsigil.py --json
+GENVM_VERSION=v0.6.0-rc14 pytest tests/direct/ -q        # 72 passed
+GENVM_VERSION=v0.6.0-rc14 pytest tests/adversarial/ -q   # 49 passed
+gltest tests/integration/ -v -s --network studionet      # live, fee-bearing
+gltest tests/e2e/ -v -s --network studionet              # live, fee-bearing
+npm run test:frontend                                    # 13 passed
 ```
 
 ## Live on Studionet
@@ -205,8 +232,9 @@ npm run studionet  # read-only verification against the deployed contract
 
 ## Status
 
-Prepared and tested: lint clean, 76 direct/adversarial tests, GLSim and
-StudioNet integration, real-wallet e2e, frontend build/typecheck/browser
+Prepared and tested: lint clean, 121 direct+adversarial tests (72+49),
+live StudioNet integration and e2e suites, real-wallet e2e, frontend
+build/typecheck/browser
 pass. Before submitting: publish the repo, host the app, run one manual
 browser-wallet cycle, and fill the evidence placeholders in
 `SUBMISSION.md`. The owner's final deployment, if different, is recorded
