@@ -45,7 +45,10 @@ export async function listAccounts(): Promise<string[]> {
   try {
     const accounts = await provider.request({ method: "eth_accounts" });
     return Array.isArray(accounts)
-      ? accounts.filter((item): item is string => typeof item === "string")
+      ? accounts.filter(
+          (item): item is string =>
+            typeof item === "string" && /^0x[0-9a-fA-F]{40}$/.test(item),
+        )
       : [];
   } catch {
     return [];
@@ -72,7 +75,10 @@ export function requestAccount(): Promise<string | null> {
       if (!Array.isArray(accounts)) {
         return null;
       }
-      const first = accounts.find((item): item is string => typeof item === "string");
+      const first = accounts.find(
+        (item): item is string =>
+          typeof item === "string" && /^0x[0-9a-fA-F]{40}$/.test(item),
+      );
       return first ?? null;
     } catch {
       return null;
@@ -135,7 +141,10 @@ export function watchWallet(handlers: {
   }
   const accountsHandler = (payload: unknown) => {
     const accounts = Array.isArray(payload)
-      ? payload.filter((item): item is string => typeof item === "string")
+      ? payload.filter(
+          (item): item is string =>
+            typeof item === "string" && /^0x[0-9a-fA-F]{40}$/.test(item),
+        )
       : [];
     handlers.onAccounts(accounts);
   };

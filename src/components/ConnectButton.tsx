@@ -1,7 +1,7 @@
 /** Wallet connect / account / disconnect, in the masthead. */
 
 import { useWallet } from "../hooks/useWallet";
-import { shortHex } from "../lib/format";
+import { isAddress, shortHex } from "../lib/format";
 import { CopyButton } from "./States";
 
 export function ConnectButton() {
@@ -19,7 +19,7 @@ export function ConnectButton() {
     );
   }
 
-  if (wallet.account === null) {
+  if (!isAddress(wallet.account)) {
     return (
       <div className="wallet-box">
         <button

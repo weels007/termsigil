@@ -12,8 +12,18 @@
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { useWallet } from "../hooks/useWallet";
 import { explainError, isWalletRejection } from "../lib/errors";
-import { waitForAccepted, waitForFinalized, writeLedger } from "../lib/genlayer";
-import { receiptExecutionState } from "../lib/rules";
+import {
+  CONTRACT_ADDRESS,
+  waitForAccepted,
+  waitForFinalized,
+  writeLedger,
+} from "../lib/genlayer";
+import {
+  beginWriteReview,
+  executeGatedWrite,
+  receiptExecutionState,
+  type WriteReview,
+} from "../lib/rules";
 import { explorerTx } from "../lib/wallet";
 import { CopyButton } from "./States";
 
@@ -46,22 +56,52 @@ export interface CorrelateResult {
   body: ReactNode;
 }
 
+/** What the in-page review shows before anything is sent. */
+export interface ReviewDetails {
+  /** e.g. "Register a new watch" */
+  action: string;
+  /** Label/value rows: watch name, URL, baseline summary, target watch… */
+  rows: Array<[string, string]>;
+}
+
+export interface PendingReview {
+  title: string;
+  review: ReviewDetails;
+  account: string;
+}
+
+interface RunInput<S> {
+  title: string;
+  functionName: string;
+  args: Array<string | number | boolean>;
+  review: ReviewDetails;
+  snapshot: () => Promise<S>;
+  correlate: (receipt: unknown, snapshot: S, account: string) => Promise<CorrelateResult>;
+}
+
 export function useTxRunner() {
   const wallet = useWallet();
   const [tx, setTx] = useState<TxState | null>(null);
+  const [pending, setPending] = useState<PendingReview | null>(null);
   const runningRef = useRef(false);
+  const pendingRef = useRef<{
+    gate: WriteReview;
+    execute: () => Promise<boolean>;
+  } | null>(null);
 
-  const run = useCallback(
-    async <S,>(input: {
-      title: string;
-      functionName: string;
-      args: Array<string | number | boolean>;
-      snapshot: () => Promise<S>;
-      correlate: (receipt: unknown, snapshot: S, account: string) => Promise<CorrelateResult>;
-    }): Promise<boolean> => {
+  const notice = useCallback((title: string, body: ReactNode) => {
+    setTx({
+      title,
+      steps: {},
+      hash: null,
+      outcome: { kind: "pending", body },
+      running: false,
+    });
+  }, []);
+
+  const execute = useCallback(
+    async <S,>(input: RunInput<S>, account: string): Promise<boolean> => {
       if (runningRef.current) return false;
-      const account = await wallet.ensureReady();
-      if (account === null) return false;
 
       runningRef.current = true;
       const steps: Partial<Record<StepKey, StepState>> = { wallet: "active" };
@@ -204,13 +244,136 @@ export function useTxRunner() {
         runningRef.current = false;
       }
     },
-    [wallet],
+    [],
   );
 
-  return { tx, run, running: tx?.running ?? false };
+  /**
+   * Request a write. Never auto-connects: disconnected submitters are told
+   * to use Connect Wallet first. Connected submitters get an in-page
+   * review; only Confirm sends, Cancel sends nothing.
+   */
+  const run = useCallback(
+    <S,>(input: RunInput<S>): boolean => {
+      if (runningRef.current || pendingRef.current !== null) return false;
+      const gate = beginWriteReview(wallet.account);
+      if (gate.decision === "connect-required") {
+        notice(
+          input.title,
+          <p>
+            <strong>Connect your wallet first.</strong> Use the Connect Wallet button in the
+            masthead, then submit again. Nothing was sent, and submitting never connects or
+            signs by itself.
+          </p>,
+        );
+        return false;
+      }
+      if (wallet.wrongChain) {
+        notice(
+          input.title,
+          <p>
+            <strong>Wrong network.</strong> Your wallet is on chain {wallet.chainId}; switch to
+            GenLayer Studionet (chain 61999) with the banner above, then submit again. Nothing
+            was sent.
+          </p>,
+        );
+        return false;
+      }
+      const account = gate.review.account;
+      pendingRef.current = {
+        gate: gate.review,
+        execute: () => execute(input, account),
+      };
+      setTx(null);
+      setPending({ title: input.title, review: input.review, account });
+      return true;
+    },
+    [wallet.account, wallet.wrongChain, wallet.chainId, execute, notice],
+  );
+
+  const confirm = useCallback((): void => {
+    const current = pendingRef.current;
+    if (current === null) return;
+    pendingRef.current = null;
+    setPending(null);
+    void executeGatedWrite(current.gate, "confirm", wallet.account, async () => {
+      await current.execute();
+    }).then((sent) => {
+      if (!sent) {
+        notice(
+          "Not sent",
+          <p>
+            The connected account changed since the review opened, so nothing was sent. Review
+            the action again with the account you intend to use.
+          </p>,
+        );
+      }
+    });
+  }, [wallet.account, notice]);
+
+  const cancel = useCallback((): void => {
+    const current = pendingRef.current;
+    if (current === null) return;
+    pendingRef.current = null;
+    setPending(null);
+    void executeGatedWrite(current.gate, "cancel", wallet.account, async () => undefined);
+    notice("Cancelled", <p>Cancelled before sending. Nothing was submitted to the chain.</p>);
+  }, [wallet.account, notice]);
+
+  return {
+    tx,
+    pending,
+    run,
+    confirm,
+    cancel,
+    running: (tx?.running ?? false) || pending !== null,
+  };
 }
 
-export function TxPanel({ tx }: { tx: TxState | null }) {
+export function TxPanel({
+  tx,
+  pending,
+  onConfirm,
+  onCancel,
+}: {
+  tx: TxState | null;
+  pending?: PendingReview | null;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+}) {
+  if (pending) {
+    return (
+      <div className="tx-panel tx-review" role="alertdialog" aria-label="Review before sending">
+        <h3>Review before sending — {pending.review.action}</h3>
+        <dl className="record">
+          {pending.review.rows.map(([label, value]) => (
+            <div key={label} style={{ display: "contents" }}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+          <dt>Contract</dt>
+          <dd className="mono">{CONTRACT_ADDRESS}</dd>
+          <dt>Network</dt>
+          <dd>GenLayer Studionet (chain 61999)</dd>
+          <dt>Sending account</dt>
+          <dd className="mono">{pending.account}</dd>
+        </dl>
+        <p className="small">
+          Nothing has been sent yet. Confirming submits exactly this transaction. If your wallet
+          has already authorized this site it may not show its own approval prompt again — this
+          review is the confirmation step either way, and Cancel sends nothing.
+        </p>
+        <div className="hero-cta" style={{ marginTop: "0.6rem" }}>
+          <button type="button" className="btn btn-seal" onClick={onConfirm}>
+            Confirm and send
+          </button>
+          <button type="button" className="btn" onClick={onCancel}>
+            Cancel
+          </button>
+        </div>
+      </div>
+    );
+  }
   if (tx === null) return null;
   const marks: Record<StepState, string> = { done: "✓", failed: "✕", active: "…", todo: "" };
   return (

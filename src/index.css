@@ -432,3 +432,4 @@ footer .mono { color: var(--ink); }
   table.ledger { font-size: 0.88rem; }
   .main-nav a { padding: 0.6rem 0.7rem; }
 }
+.tx-review { border-color: var(--seal-deep); box-shadow: 4px 4px 0 var(--seal-deep); }

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useWallet } from "../hooks/useWallet";
 import { CONTRACT_ADDRESS, DEPLOYMENT_LABEL } from "../lib/genlayer";
 import { href, type Route } from "../lib/router";
+import { formatDateUtc } from "../lib/format";
 import { explorerAddress } from "../lib/wallet";
 import { ConnectButton } from "./ConnectButton";
 import { SealMark } from "./SealMark";
@@ -28,7 +29,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       <header className="masthead">
         <div className="wrap">
           <div className="masthead-top">
-            <span>Public verdict ledger</span>
+            <span>Public verdict ledger · {formatDateUtc(new Date())}</span>
             <span>GenLayer Studionet · {DEPLOYMENT_LABEL}</span>
             <span>No funds held — verdicts only</span>
           </div>
@@ -94,6 +95,12 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
               {CONTRACT_ADDRESS}
             </a>{" "}
             <CopyButton text={CONTRACT_ADDRESS} />
+          </p>
+          <p>
+            Source and tests:{" "}
+            <a href="https://github.com/weels007/termsigil" target="_blank" rel="noopener noreferrer">
+              github.com/weels007/termsigil
+            </a>
           </p>
           <p>
             This contract holds no funds, escrows nothing, and pays nothing out. It records

@@ -2,9 +2,11 @@
 // Run: npm run test:frontend   (Node's type stripping imports the TS source)
 import assert from "node:assert/strict";
 import {
+  beginWriteReview,
   collectAllPages,
   correlateVerdict,
   correlateWatch,
+  executeGatedWrite,
   extractVerdictIdFromReceipt,
   filterVerdicts,
   filterWatches,
@@ -17,7 +19,7 @@ import {
   validateUrl,
   validateWatchInput,
 } from "../src/lib/rules.ts";
-import { shortHex } from "../src/lib/format.ts";
+import { formatDateUtc, shortHex } from "../src/lib/format.ts";
 
 let passed = 0;
 function check(name, fn) {
@@ -182,6 +184,58 @@ await check("positive IDs", () => {
   assert.equal(parsePositiveId("-1"), null);
   assert.equal(parsePositiveId("1.5"), null);
   assert.equal(parsePositiveId("abc"), null);
+});
+
+await check("write gate: disconnected submit never writes or auto-connects", async () => {
+  for (const account of [null, undefined, "", "not-an-address"]) {
+    const gate = beginWriteReview(account);
+    assert.equal(gate.decision, "connect-required");
+    assert.equal(gate.review, null);
+    let writes = 0;
+    const sent = await executeGatedWrite(gate.review, "confirm", account, async () => { writes += 1; });
+    assert.equal(sent, false);
+    assert.equal(writes, 0);
+  }
+});
+
+await check("write gate: cancel sends nothing", async () => {
+  const me = "0x" + "a".repeat(40);
+  const gate = beginWriteReview(me);
+  assert.equal(gate.decision, "review");
+  let writes = 0;
+  const sent = await executeGatedWrite(gate.review, "cancel", me, async () => { writes += 1; });
+  assert.equal(sent, false);
+  assert.equal(writes, 0);
+  // A cancelled review cannot be confirmed afterwards.
+  assert.equal(await executeGatedWrite(gate.review, "confirm", me, async () => { writes += 1; }), false);
+  assert.equal(writes, 0);
+});
+
+await check("write gate: confirm writes exactly once", async () => {
+  const me = "0x" + "a".repeat(40);
+  const gate = beginWriteReview(me);
+  let writes = 0;
+  const write = async () => { writes += 1; };
+  assert.equal(await executeGatedWrite(gate.review, "confirm", me, write), true);
+  assert.equal(writes, 1);
+  assert.equal(await executeGatedWrite(gate.review, "confirm", me, write), false);
+  assert.equal(writes, 1);
+});
+
+await check("write gate: account change before confirm sends nothing", async () => {
+  const me = "0x" + "a".repeat(40);
+  const other = "0x" + "b".repeat(40);
+  const gate = beginWriteReview(me);
+  let writes = 0;
+  assert.equal(await executeGatedWrite(gate.review, "confirm", other, async () => { writes += 1; }), false);
+  assert.equal(await executeGatedWrite(beginWriteReview(me).review, "confirm", null, async () => { writes += 1; }), false);
+  assert.equal(writes, 0);
+});
+
+await check("dates are unambiguous UTC with month name", () => {
+  assert.equal(formatDateUtc(new Date(Date.UTC(2026, 10, 7, 4, 12))), "7 Nov 2026, 04:12 UTC");
+  assert.equal(formatDateUtc("2026-12-29T06:38:00Z"), "29 Dec 2026, 06:38 UTC");
+  assert.equal(formatDateUtc("not a date"), "date unknown");
 });
 
 console.log("\n" + passed + " frontend rule tests passed.");

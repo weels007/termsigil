@@ -43,3 +43,20 @@ export function isSameAddress(
 export function normalizeSpace(value: string): string {
   return value.split(/\s+/).filter(Boolean).join(" ");
 }
+
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** Unambiguous UTC date, e.g. "7 Nov 2026, 04:12 UTC". Never locale order. */
+export function formatDateUtc(value: Date | number | string): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "date unknown";
+  const day = date.getUTCDate();
+  const month = MONTHS[date.getUTCMonth()];
+  const year = date.getUTCFullYear();
+  const hh = String(date.getUTCHours()).padStart(2, "0");
+  const mm = String(date.getUTCMinutes()).padStart(2, "0");
+  return `${day} ${month} ${year}, ${hh}:${mm} UTC`;
+}

@@ -46,6 +46,14 @@ export function LandingPage() {
             <a className="btn" href={href("consensus")}>
               How consensus works
             </a>
+            <a
+              className="btn"
+              href="https://github.com/weels007/termsigil"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub repository
+            </a>
           </div>
         </div>
         <div className="hero-seal" aria-hidden="true">

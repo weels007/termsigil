@@ -18,7 +18,7 @@ interface FieldErrors {
 
 export function RegisterPage() {
   const wallet = useWallet();
-  const { tx, run, running } = useTxRunner();
+  const { tx, pending, run, confirm, cancel, running } = useTxRunner();
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [baseline, setBaseline] = useState("");
@@ -40,8 +40,17 @@ export function RegisterPage() {
       first?.focus();
       return;
     }
-    void run({
+    run({
       title: `Registering watch “${value.name}”`,
+      review: {
+        action: "Register a new watch",
+        rows: [
+          ["Watch name", value.name],
+          ["Policy URL", value.url],
+          ["Accepted baseline summary", value.baselineSummary],
+          ["Baseline hash", value.baselineHash || "none supplied"],
+        ],
+      },
       functionName: "register_watch",
       args: [value.name, value.url, value.baselineSummary, value.baselineHash],
       // Snapshot every existing watch ID before sending; the new watch is
@@ -190,11 +199,11 @@ export function RegisterPage() {
           </button>
           <p className="small">
             {wallet.account
-              ? `Submitting as ${shortHex(wallet.account)} on GenLayer Studionet.`
-              : "A connected EVM wallet is needed to submit; you will be asked to connect."}
+              ? `Connected as ${shortHex(wallet.account)} on GenLayer Studionet. Submitting opens a review step; nothing is sent until you confirm it.`
+              : "Connect your wallet with the Connect Wallet button above before submitting. Submitting never connects or signs by itself."}
           </p>
         </form>
-        <TxPanel tx={tx} />
+        <TxPanel tx={tx} pending={pending} onConfirm={confirm} onCancel={cancel} />
       </div>
     </>
   );

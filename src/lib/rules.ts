@@ -363,3 +363,59 @@ export function parsePositiveId(value: string): number | null {
   const n = Number(value);
   return Number.isSafeInteger(n) && n >= 1 ? n : null;
 }
+
+// --- Write confirmation gate ---------------------------------------------
+// A write may only be sent after (1) a wallet was explicitly connected via
+// the Connect Wallet button and (2) the user confirmed an in-page review
+// of exactly what will be sent. Submitting while disconnected never
+// auto-connects; cancelling the review sends nothing; confirming sends
+// exactly once. Pure logic, unit-tested in frontend-tests/.
+
+export interface WriteReview {
+  /** Account that was connected when the review was opened. */
+  account: string;
+  /** Set once the review is resolved; a resolved review cannot write again. */
+  resolved: "confirmed" | "cancelled" | null;
+}
+
+export type WriteGateOutcome =
+  | { decision: "connect-required"; review: null }
+  | { decision: "review"; review: WriteReview };
+
+/** Open a review only for an explicitly connected account. */
+export function beginWriteReview(account: string | null | undefined): WriteGateOutcome {
+  if (!account || !/^0x[0-9a-fA-F]{40}$/.test(account)) {
+    return { decision: "connect-required", review: null };
+  }
+  return { decision: "review", review: { account, resolved: null } };
+}
+
+/**
+ * Resolve a review. Returns true only for the first confirmation of an
+ * unresolved review whose account is still the connected account.
+ */
+export function resolveWriteReview(
+  review: WriteReview | null,
+  action: "confirm" | "cancel",
+  currentAccount: string | null | undefined,
+): boolean {
+  if (review === null || review.resolved !== null) return false;
+  review.resolved = action === "confirm" ? "confirmed" : "cancelled";
+  if (action === "cancel") return false;
+  return (
+    typeof currentAccount === "string" &&
+    currentAccount.toLowerCase() === review.account.toLowerCase()
+  );
+}
+
+/** Run `write` only if the gate allows it; returns whether it was sent. */
+export async function executeGatedWrite(
+  review: WriteReview | null,
+  action: "confirm" | "cancel",
+  currentAccount: string | null | undefined,
+  write: () => Promise<void>,
+): Promise<boolean> {
+  if (!resolveWriteReview(review, action, currentAccount)) return false;
+  await write();
+  return true;
+}

@@ -90,7 +90,7 @@ export function WatchDetailPage({ id }: { id: string }) {
 function WatchDetail({ watchId }: { watchId: number }) {
   const detail = useWatchDetail(watchId);
   const wallet = useWallet();
-  const { tx, run, running } = useTxRunner();
+  const { tx, pending, run, confirm, cancel, running } = useTxRunner();
   const [baselineOpen, setBaselineOpen] = useState(false);
   const [newBaseline, setNewBaseline] = useState("");
   const [newHash, setNewHash] = useState("");
@@ -124,8 +124,16 @@ function WatchDetail({ watchId }: { watchId: number }) {
   const isOwner = isSameAddress(watch.owner, wallet.account);
 
   const runCheck = () => {
-    void run({
+    run({
       title: `Checking watch #${watch.id} against the live page`,
+      review: {
+        action: `Run a check on watch #${watch.id}`,
+        rows: [
+          ["Watch", `#${watch.id} — ${watch.name}`],
+          ["Policy URL fetched by validators", watch.url],
+          ["Baseline revision judged against", String(watch.baseline_revision)],
+        ],
+      },
       functionName: "check_watch",
       args: [watch.id],
       // Snapshot the verdict ID set for this watch BEFORE sending, so the
@@ -168,8 +176,15 @@ function WatchDetail({ watchId }: { watchId: number }) {
 
   const runToggle = () => {
     const target = !watch.active;
-    void run({
+    run({
       title: `${target ? "Resuming" : "Pausing"} watch #${watch.id}`,
+      review: {
+        action: `${target ? "Resume" : "Pause"} watch #${watch.id}`,
+        rows: [
+          ["Watch", `#${watch.id} — ${watch.name}`],
+          ["New state", target ? "active (checks allowed)" : "paused (checks refused)"],
+        ],
+      },
       functionName: "set_active",
       args: [watch.id, target],
       snapshot: async () => ({ wasActive: watch.active }),
@@ -203,8 +218,17 @@ function WatchDetail({ watchId }: { watchId: number }) {
     const { errors, value } = validateBaseline(newBaseline, newHash);
     setBaselineErrors(errors);
     if (Object.keys(errors).length > 0) return;
-    void run({
+    run({
       title: `Updating baseline of watch #${watch.id}`,
+      review: {
+        action: `Replace the baseline of watch #${watch.id}`,
+        rows: [
+          ["Watch", `#${watch.id} — ${watch.name}`],
+          ["Current baseline revision (archived)", String(watch.baseline_revision)],
+          ["New baseline summary", value.baselineSummary],
+          ["Baseline hash", value.baselineHash || "none supplied"],
+        ],
+      },
       functionName: "update_baseline",
       args: [watch.id, value.baselineSummary, value.baselineHash],
       snapshot: async () => ({ revision: watch.baseline_revision }),
@@ -399,7 +423,7 @@ function WatchDetail({ watchId }: { watchId: number }) {
           </form>
         ) : null}
 
-        <TxPanel tx={tx} />
+        <TxPanel tx={tx} pending={pending} onConfirm={confirm} onCancel={cancel} />
       </div>
 
       <h2 className="section-title">Baseline revisions</h2>

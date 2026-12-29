@@ -1,7 +1,10 @@
 /**
- * Wallet session: silent restore on load, explicit connect, wrong-chain
- * detection, and a local disconnect. Disconnecting only stops this page
- * using the account; the wallet extension may still authorize the site.
+ * Wallet session: explicit connect only. The account is never restored
+ * silently on load and a write never auto-connects — `eth_accounts` on an
+ * already-authorized site returns the account with no prompt, which made
+ * a form submit look like it signed by itself. Connecting happens only
+ * from the Connect Wallet button; disconnecting is local to this page
+ * (the wallet extension may still authorize the site).
  */
 
 import {
@@ -18,7 +21,6 @@ import {
   STUDIONET_CHAIN_ID,
   currentChainId,
   hasWallet,
-  listAccounts,
   requestAccount,
   switchToStudionet,
   watchWallet,
@@ -34,38 +36,36 @@ export interface WalletState {
   connect: () => Promise<string | null>;
   disconnect: () => void;
   switchChain: () => Promise<boolean>;
-  /** Connect if needed, switch chain if needed; returns the account or null. */
-  ensureReady: () => Promise<string | null>;
 }
 
 const WalletContext = createContext<WalletState | null>(null);
-
-const DISCONNECTED_KEY = "termsigil-disconnected";
 
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<string | null>(null);
   const [chainId, setChainId] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const locallyDisconnected = useRef(
-    typeof sessionStorage !== "undefined" &&
-      sessionStorage.getItem(DISCONNECTED_KEY) === "1",
-  );
+  // True only after the user clicks Connect Wallet in this page session.
+  const explicitlyConnected = useRef(false);
   const walletPresent = hasWallet();
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      if (locallyDisconnected.current) return;
-      const accounts = await listAccounts();
-      if (cancelled) return;
-      if (accounts.length > 0) setAccount(accounts[0]);
-      setChainId(await currentChainId());
+      const chain = await currentChainId();
+      if (!cancelled) setChainId(chain);
     })();
     const unwatch = watchWallet({
       onAccounts: (accounts) => {
-        if (locallyDisconnected.current) return;
-        setAccount(accounts.length > 0 ? accounts[0] : null);
+        // Ignore account events until the user connects explicitly, and
+        // after a local disconnect. While connected, follow switches.
+        if (!explicitlyConnected.current) return;
+        if (accounts.length === 0) {
+          explicitlyConnected.current = false;
+          setAccount(null);
+        } else {
+          setAccount(accounts[0]);
+        }
       },
       onChain: (next) => setChainId(next || null),
     });
@@ -101,8 +101,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         setError("Connection was rejected in the wallet, or no account was returned.");
         return null;
       }
-      locallyDisconnected.current = false;
-      sessionStorage.removeItem(DISCONNECTED_KEY);
+      explicitlyConnected.current = true;
       setAccount(next);
       const chain = await currentChainId();
       setChainId(chain);
@@ -116,26 +115,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, [switchChain]);
 
   const disconnect = useCallback(() => {
-    locallyDisconnected.current = true;
-    sessionStorage.setItem(DISCONNECTED_KEY, "1");
+    explicitlyConnected.current = false;
     setAccount(null);
     setError(null);
   }, []);
-
-  const ensureReady = useCallback(async (): Promise<string | null> => {
-    let current = account;
-    if (current === null) {
-      current = await connect();
-      if (current === null) return null;
-    }
-    const chain = await currentChainId();
-    setChainId(chain);
-    if (chain !== STUDIONET_CHAIN_ID) {
-      const ok = await switchChain();
-      if (!ok) return null;
-    }
-    return current;
-  }, [account, connect, switchChain]);
 
   const value = useMemo<WalletState>(
     () => ({
@@ -148,9 +131,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       connect,
       disconnect,
       switchChain,
-      ensureReady,
     }),
-    [account, chainId, walletPresent, connecting, error, connect, disconnect, switchChain, ensureReady],
+    [account, chainId, walletPresent, connecting, error, connect, disconnect, switchChain],
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
