@@ -64,8 +64,10 @@ npm run build         # typecheck + production build to dist/
 npm run test:frontend # pure-rule unit tests
 ```
 
-Frontend hosting is static (`vercel.json`: Vite framework, security
+Frontend hosting is static. Canonical website: **https://termsigil.vercel.app/**
+(Vercel, imported from this repo; `vercel.json`: Vite framework, security
 headers, immutable asset caching; hash routing keeps deep links working).
+GitHub Pages mirror: https://weels007.github.io/termsigil/
 Reviewer test: open the app, connect a wallet, accept the switch to
 Studionet, register a real policy with an honest baseline, run a check,
 and read the verdict by its ID in the Verdict Ledger; then register the

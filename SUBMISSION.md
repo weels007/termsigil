@@ -140,7 +140,8 @@ checked by wallets before signature
 
 **Evidence links**
 
-- Live app: https://weels007.github.io/termsigil/
+- Live app (website): https://termsigil.vercel.app/
+- Mirror: https://weels007.github.io/termsigil/
 - Public GitHub repo: https://github.com/weels007/termsigil
 - Contract source: https://github.com/weels007/termsigil/blob/main/contracts/termsigil.py
 - Deployed contract: https://explorer-studio.genlayer.com/address/0xe096e6B566eD3f916a0bf20414A3C5521E085eb3

@@ -3,6 +3,9 @@
 **Public materiality verdicts for terms changes — infrastructure wallets and
 dApps check before prompting a signature.**
 
+Live app: **https://termsigil.vercel.app/** (mirror:
+https://weels007.github.io/termsigil/)
+
 You accepted a dApp's or SaaS product's terms once. Afterwards, fees, data
 sharing, retention, user rights, and arbitration clauses change quietly, and
 the next signature prompt looks exactly like the last one. Termsigil lets
