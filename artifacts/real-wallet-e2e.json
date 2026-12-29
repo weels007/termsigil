@@ -1,0 +1,229 @@
+{
+  "network": "GenLayer StudioNet (chain 61999)",
+  "rpc": "https://studio.genlayer.com/api",
+  "walletAddress": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+  "signingBoundary": "genlayer-js account signing (same SDK write path as frontend); browser-extension signing cannot be automated",
+  "updatedAt": "2026-12-29T04:40:46.703Z",
+  "faucet": {
+    "method": "sim_fundAccount",
+    "amountWei": "100000000000000000000",
+    "balanceBeforeWei": "0",
+    "balanceAfterWei": "100000000000000000000"
+  },
+  "termsigil": {
+    "deployFees": {
+      "policyEnabled": true,
+      "feeValueWei": "100000000000012941",
+      "leaderTimeunitsAllocation": "125",
+      "validatorTimeunitsAllocation": "250"
+    },
+    "deployTxHash": "0xa59ae7984f6d10eb5549e5ee9f987963691fe8c1ad5c50487fdc4174ab25a8f3",
+    "contractAddress": "0xe096e6B566eD3f916a0bf20414A3C5521E085eb3",
+    "deployStatus": "FINALIZED",
+    "deployExecution": "FINISHED_WITH_RETURN",
+    "watchCountAfterDeploy": 0,
+    "watchCountBeforeRegister": 0,
+    "registerFees": {
+      "policyEnabled": true,
+      "feeValueWei": "378528000012941",
+      "leaderTimeunitsAllocation": "125",
+      "validatorTimeunitsAllocation": "250"
+    },
+    "registerTxHash": "0xf38e033162414bfc48be9a02a4078b1bb2c432420ed21e767ee7505817b8a3dd",
+    "registerStatus": "FINALIZED",
+    "registerExecution": "FINISHED_WITH_RETURN",
+    "watchId": 1,
+    "watch": {
+      "id": 1,
+      "owner": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+      "name": "IANA reserved domains notice",
+      "url": "https://www.iana.org/domains/reserved",
+      "baseline_summary": "The page states that example.com, example.net, example.org and example.edu are reserved for documentation and illustrative examples, are not available for registration or transfer, and that special-use domain names are documented in RFC 6761. It charges no fees, collects no personal data for this notice, and has no arbitration clause.",
+      "baseline_hash": "",
+      "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+      "baseline_revision": 1,
+      "active": true,
+      "checks": 0,
+      "last_material_change": false,
+      "last_severity": "NONE",
+      "last_summary": "",
+      "summary_is_advisory": true
+    },
+    "verdictCountBeforeCheck": 0,
+    "checkFees": {
+      "policyEnabled": true,
+      "feeValueWei": "388638000033882",
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600"
+    },
+    "checkTxHash": "0x4457e73cab7cb352c84c24358c6bd9bc5b0c1561413178b383e90e841fcaa307",
+    "checkStatus": "FINALIZED",
+    "checkExecution": "FINISHED_WITH_RETURN",
+    "verdictId": 1,
+    "verdict": {
+      "verdict_id": 1,
+      "watch_id": 1,
+      "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+      "material_change": false,
+      "severity": "NONE",
+      "summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+      "summary_is_advisory": true,
+      "categories": [],
+      "url": "https://www.iana.org/domains/reserved",
+      "baseline_hash": "",
+      "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+      "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+      "baseline_revision": 1
+    },
+    "verdictIdsForWatch": [
+      1
+    ]
+  },
+  "frontendReads": {
+    "ok": true,
+    "get_watch_count": 1,
+    "get_verdict_count": 1,
+    "get_watches_range_0_50": [
+      {
+        "id": 1,
+        "owner": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+        "name": "IANA reserved domains notice",
+        "url": "https://www.iana.org/domains/reserved",
+        "baseline_summary": "The page states that example.com, example.net, example.org and example.edu are reserved for documentation and illustrative examples, are not available for registration or transfer, and that special-use domain names are documented in RFC 6761. It charges no fees, collects no personal data for this notice, and has no arbitration clause.",
+        "baseline_hash": "",
+        "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+        "baseline_revision": 1,
+        "active": true,
+        "checks": 1,
+        "last_material_change": false,
+        "last_severity": "NONE",
+        "last_summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+        "summary_is_advisory": true
+      }
+    ],
+    "get_verdicts_range_0_50": [
+      {
+        "verdict_id": 1,
+        "watch_id": 1,
+        "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+        "material_change": false,
+        "severity": "NONE",
+        "summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+        "summary_is_advisory": true,
+        "categories": [],
+        "url": "https://www.iana.org/domains/reserved",
+        "baseline_hash": "",
+        "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+        "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+        "baseline_revision": 1
+      }
+    ],
+    "get_watch_1": {
+      "id": 1,
+      "owner": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+      "name": "IANA reserved domains notice",
+      "url": "https://www.iana.org/domains/reserved",
+      "baseline_summary": "The page states that example.com, example.net, example.org and example.edu are reserved for documentation and illustrative examples, are not available for registration or transfer, and that special-use domain names are documented in RFC 6761. It charges no fees, collects no personal data for this notice, and has no arbitration clause.",
+      "baseline_hash": "",
+      "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+      "baseline_revision": 1,
+      "active": true,
+      "checks": 1,
+      "last_material_change": false,
+      "last_severity": "NONE",
+      "last_summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+      "summary_is_advisory": true
+    },
+    "get_verdict_by_id_1": {
+      "verdict_id": 1,
+      "watch_id": 1,
+      "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+      "material_change": false,
+      "severity": "NONE",
+      "summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+      "summary_is_advisory": true,
+      "categories": [],
+      "url": "https://www.iana.org/domains/reserved",
+      "baseline_hash": "",
+      "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+      "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+      "baseline_revision": 1
+    },
+    "get_latest_verdict_1": {
+      "verdict_id": 1,
+      "watch_id": 1,
+      "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+      "material_change": false,
+      "severity": "NONE",
+      "summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+      "summary_is_advisory": true,
+      "categories": [],
+      "url": "https://www.iana.org/domains/reserved",
+      "baseline_hash": "",
+      "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+      "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+      "baseline_revision": 1
+    }
+  },
+  "linguaverdict": {
+    "contractAddress": "0x907EEEA1FE8a0fECDbdED5c178d2F52a539A162C",
+    "evaluationCountBefore": 2,
+    "submitFees": {
+      "policyEnabled": true,
+      "feeValueWei": "394762800033882",
+      "leaderTimeunitsAllocation": "600",
+      "validatorTimeunitsAllocation": "600"
+    },
+    "submitTxHash": "0xfab92dccc063750fb204f056fb50cbac448c9914b3f75690e89c11cb2982cdbf",
+    "submitStatus": "FINALIZED",
+    "submitExecution": "FINISHED_WITH_RETURN",
+    "evaluationId": 3,
+    "evaluation": {
+      "evaluation_id": 3,
+      "id": 3,
+      "requester": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+      "source_lang": "Indonesian",
+      "target_lang": "English",
+      "domain": "legal",
+      "mode": "inline",
+      "source_ref": "inline",
+      "translation_ref": "inline",
+      "context_notes": "",
+      "source_excerpt": "Penyewa wajib membayar sewa paling lambat tanggal 5 setiap bulan dan tidak boleh menyewakan kembali unit tanpa izin tertulis pemilik.",
+      "translation_excerpt": "The tenant must pay rent no later than the 5th of each month and must not sublet the unit without the owner's written permission.",
+      "source_fingerprint": "fcbc7c17ba5d43caec1380d9bedda2f9110b5ae9ab89ae75d54613f2059aacf5",
+      "translation_fingerprint": "964235e02a379b4e9d1765fd496e5a167844d5a6454480109027925cb9b1935e",
+      "verdict": "ACCEPT",
+      "score": 100,
+      "has_critical_error": false,
+      "fidelity": "PASS",
+      "completeness": "PASS",
+      "terminology": "PASS",
+      "tone": "PASS",
+      "issue_categories": [],
+      "summary": "The translation accurately conveys all obligations, the prohibition, the date, and the written-permission condition. Legal terminology and register are appropriate.",
+      "issues": [],
+      "original_id": 0,
+      "appeal_reason": "",
+      "consensus_bound_fields": [
+        "verdict",
+        "has_critical_error",
+        "fidelity",
+        "completeness",
+        "terminology",
+        "tone",
+        "issue_categories",
+        "score",
+        "source_fingerprint",
+        "translation_fingerprint",
+        "source_excerpt",
+        "translation_excerpt"
+      ],
+      "advisory_fields": [
+        "summary",
+        "issues"
+      ]
+    }
+  },
+  "finalWalletBalanceWei": "99999680787249992002"
+}

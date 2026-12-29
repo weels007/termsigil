@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "genlayer-js": "2.2.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "viem": "2.29.0"
+  },
+  "description": "Termsigil \u2014 the seal on the terms you accepted. A public, consensus-bound guard against silent terms changes on GenLayer.",
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.6.3",
+    "vite": "5.4.7"
+  },
+  "name": "termsigil",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "record-address": "node scripts/record-address.mjs",
+    "studionet": "node scripts/studionet.mjs",
+    "test:frontend": "node frontend-tests/rules.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

@@ -1,0 +1,7 @@
+networks:
+  default: studionet
+  localnet:
+  studionet: {}
+
+paths:
+  contracts: contracts/
