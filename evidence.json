@@ -1,0 +1,1405 @@
+{
+  "network": "GenLayer StudioNet",
+  "chain_id": 61999,
+  "canonical_address": "0xe096e6B566eD3f916a0bf20414A3C5521E085eb3",
+  "updated_at": "2026-12-29T10:39:14Z",
+  "runs": {
+    "integration": {
+      "suite": "integration",
+      "contract_address": "0xa80C235ceccda4847E50Af9e4aD78DE93B2B26f1",
+      "started_at": "2026-12-29T08:18:19Z",
+      "finished_at": "2026-12-29T08:37:55Z",
+      "duration_s": 1176.2,
+      "status": "passed",
+      "scenarios": [
+        {
+          "name": "test_01_deploy_empty_registry",
+          "status": "passed",
+          "started_at": "2026-12-29T08:18:19Z",
+          "duration_s": 106.6,
+          "txs": [
+            {
+              "label": "DEPLOY",
+              "method": "deploy",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xe9192c58108d4e9e6d62bdff4f3e5ed1485aa847b930a50dd1367cc4c1da378a",
+              "submitted_at": "2026-12-29T08:18:25Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:19:57Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_02_register_watch_a_check_none",
+          "status": "passed",
+          "started_at": "2026-12-29T08:20:06Z",
+          "duration_s": 267.9,
+          "txs": [
+            {
+              "label": "REGISTER_A",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xb85d9a83cdd910cc2e598ec3cbe9238c324bb72ab7db42f943b8d841ecaaec9d",
+              "submitted_at": "2026-12-29T08:20:10Z",
+              "fee_value_wei": "378528000012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:20:54Z"
+            },
+            {
+              "label": "CHECK_A",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x97b0c600f60b0f2c82c2b647907b61235fb4f1fdda7c764b86dc2828dbc8125e",
+              "submitted_at": "2026-12-29T08:21:12Z",
+              "fee_value_wei": "388098000033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:24:28Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 1,
+              "watch_id": 1,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live notice retains the baseline’s documentation-use reservation, prohibition on registration or transfer of example domains, and reference to RFC 6761. Additional descriptions of test and policy-reserved domains do not materially change those terms, and the supplied text introduces no fees, personal-data collection, or arbitration clause.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "test_03_register_watch_b_contradicting_baseline_material",
+          "status": "passed",
+          "started_at": "2026-12-29T08:24:34Z",
+          "duration_s": 413.4,
+          "txs": [
+            {
+              "label": "REGISTER_B",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x8abf75a9be9d0a0d86e1d6f5aff9d54d13278ebda340c88f61399ef32a6f2a52",
+              "submitted_at": "2026-12-29T08:24:46Z",
+              "fee_value_wei": "378526800012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:28:27Z"
+            },
+            {
+              "label": "CHECK_B_MATERIAL",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x062fccbd77bffc000d754594c5d284321663217848c228a4b4d90c85bc2ef27c",
+              "submitted_at": "2026-12-29T08:28:43Z",
+              "fee_value_wei": "388845600033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:31:22Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 2,
+              "watch_id": 2,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": true,
+              "severity": "HIGH",
+              "summary": "The live policy directly contradicts the baseline: it prohibits selling or renting member, donor, or visitor information under any circumstances, rather than permitting marketing sales and rentals. It also limits disclosure to government entities to cases compelled by law, rather than sharing on request; both differences materially strengthen privacy protections.",
+              "summary_is_advisory": true,
+              "categories": [
+                "data_sharing"
+              ],
+              "url": "https://www.eff.org/policy",
+              "baseline_hash": "",
+              "baseline_fingerprint": "ffa92ce4d677366cac013eed8a5495f20bf94227ec34febe0408178dcb6fc343",
+              "evidence_fingerprint": "a14a166dc1872cbb781af4fa449da2088f911fdeb4f5cb68cd45342274e12887",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "test_04_baseline_update_recheck_none_rev2_archived",
+          "status": "passed",
+          "started_at": "2026-12-29T08:31:27Z",
+          "duration_s": 133.9,
+          "txs": [
+            {
+              "label": "UPDATE_BASELINE_B",
+              "method": "update_baseline",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x9daa072523aa3a6e168ffd0821f4e593d5b5e0b295c3f1774c17152d257f45e7",
+              "submitted_at": "2026-12-29T08:31:31Z",
+              "fee_value_wei": "378537600012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:32:15Z"
+            },
+            {
+              "label": "CHECK_B_REV2",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xd531e3406f7168b852c93fd0e4c87116478fd2b02fabec2e06d2e00cfee09c55",
+              "submitted_at": "2026-12-29T08:32:33Z",
+              "fee_value_wei": "387920400033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:33:35Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 3,
+              "watch_id": 2,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy still matches the baseline",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.eff.org/policy",
+              "baseline_hash": "",
+              "baseline_fingerprint": "dbde280a3d90002cd459822e9cf3d3d2b2766c89bdbee39380d2b5e45220da53",
+              "evidence_fingerprint": "a14a166dc1872cbb781af4fa449da2088f911fdeb4f5cb68cd45342274e12887",
+              "baseline_revision": 2
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "test_05_stranger_check_allowed_attributed",
+          "status": "passed",
+          "started_at": "2026-12-29T08:33:41Z",
+          "duration_s": 89.4,
+          "txs": [
+            {
+              "label": "CHECK_A_BY_STRANGER",
+              "method": "check_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0xc99fb728e0035e9c1e4179e3e713e5d549e1ea77db76de27e6a0086666c74c93",
+              "submitted_at": "2026-12-29T08:33:56Z",
+              "fee_value_wei": "389488800033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:35:06Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 4,
+              "watch_id": 1,
+              "checked_by": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy still matches the baseline: example domains remain reserved for documentation per RFC 2606/6761 and are not registrable; no fees, personal data collection, or arbitration/dispute terms are introduced.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "test_06_guard_pagination_reads_agree",
+          "status": "passed",
+          "started_at": "2026-12-29T08:35:10Z",
+          "duration_s": 29.1,
+          "txs": [],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_07_concurrent_checks_two_wallets_no_cross_selection",
+          "status": "passed",
+          "started_at": "2026-12-29T08:35:39Z",
+          "duration_s": 135.8,
+          "txs": [
+            {
+              "label": "CHECK_A_CONCURRENT",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x3801d50754cac3011687c6c82da5db2c677668293c4d7ba143a10c809953e645",
+              "submitted_at": "2026-12-29T08:35:54Z",
+              "fee_value_wei": "389102400033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:37:37Z"
+            },
+            {
+              "label": "CHECK_B_CONCURRENT",
+              "method": "check_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0xed4042297e7eec8784f9602e73e40c8f84f0369d3786559081e6d1b8dac6dbcd",
+              "submitted_at": "2026-12-29T08:36:11Z",
+              "fee_value_wei": "388846800033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T08:37:46Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 5,
+              "watch_id": 1,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live page still states that example domains are reserved for documentation, are not available for registration or transfer, and refers to RFC 6761 for special-use domains. It adds descriptions of test IDN top-level domains and policy-reserved domains, but does not introduce fees, personal-data collection, arbitration, or other material policy terms absent from the baseline.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            },
+            {
+              "verdict_id": 6,
+              "watch_id": 2,
+              "checked_by": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy still matches the baseline. It states that EFF does not sell or rent member, donor or website visitor information under any circumstances and does not share such information with government entities except as compelled by law. The surrounding elaborations about logging, third-party processors, retention, and user rights are consistent with that core commitment and do not alter it.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.eff.org/policy",
+              "baseline_hash": "",
+              "baseline_fingerprint": "dbde280a3d90002cd459822e9cf3d3d2b2766c89bdbee39380d2b5e45220da53",
+              "evidence_fingerprint": "a14a166dc1872cbb781af4fa449da2088f911fdeb4f5cb68cd45342274e12887",
+              "baseline_revision": 2
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "tx_count": 10,
+      "scenario_count": 7
+    },
+    "e2e": {
+      "suite": "e2e",
+      "contract_address": "0x675d87DA772779237a104a47280418Ebe3e62Bf1",
+      "started_at": "2026-12-29T09:38:29Z",
+      "finished_at": "2026-12-29T10:04:01Z",
+      "duration_s": 1532.2,
+      "status": "passed",
+      "scenarios": [
+        {
+          "name": "test_01_deploy_register_three_watches_two_owners",
+          "status": "passed",
+          "started_at": "2026-12-29T09:38:29Z",
+          "duration_s": 285.3,
+          "txs": [
+            {
+              "label": "DEPLOY",
+              "method": "deploy",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x3aeaa9aa8e2865e45de587b089148d8294c8978d512a50ba080392c5b1f89d1a",
+              "submitted_at": "2026-12-29T09:38:32Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:39:33Z"
+            },
+            {
+              "label": "REGISTER_A",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xf556b18fb111924b5b97089deb58ac167f782f9cd8db151b8fc99be3f9398b84",
+              "submitted_at": "2026-12-29T09:39:38Z",
+              "fee_value_wei": "378528000012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:40:30Z"
+            },
+            {
+              "label": "REGISTER_C",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x0b3e78ec2f4f79849790cce68f01e97d7dcb0a48c4cb1ff39f78f64ac282683b",
+              "submitted_at": "2026-12-29T09:40:34Z",
+              "fee_value_wei": "378526800012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:41:43Z"
+            },
+            {
+              "label": "REGISTER_D_STRANGER",
+              "method": "register_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x5368d17f5b10cae35d6b79de16f2812272f9a4b821aaf244ad9812408c00549b",
+              "submitted_at": "2026-12-29T09:41:47Z",
+              "fee_value_wei": "378526800012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:43:05Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_02_duplicate_registration_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:43:14Z",
+          "duration_s": 88.6,
+          "txs": [
+            {
+              "label": "REGISTER_DUPLICATE",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x857f983a40ff446eba94cc9a8e20ac54bd34aa1631dde92c6a07194986cd3b2a",
+              "submitted_at": "2026-12-29T09:43:22Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] duplicate watch for this owner, url, and baseline",
+              "finalized_at": "2026-12-29T09:44:39Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_03_invalid_url_private_ip_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:44:43Z",
+          "duration_s": 53.3,
+          "txs": [
+            {
+              "label": "REGISTER_PRIVATE_IP",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xf4923beb169dc92158f4561c724bc07bf1bcf264b0405b89973e2235904ece72",
+              "submitted_at": "2026-12-29T09:44:51Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] url host is not allowed",
+              "finalized_at": "2026-12-29T09:45:34Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_04_invalid_url_credentials_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:45:36Z",
+          "duration_s": 54.1,
+          "txs": [
+            {
+              "label": "REGISTER_CREDENTIALS",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x0ce801f11625dca596c1f949c7867af427df7d86065f292ec2436003a130db20",
+              "submitted_at": "2026-12-29T09:45:43Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] url must not contain credentials",
+              "finalized_at": "2026-12-29T09:46:28Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_05_invalid_url_fragment_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:46:30Z",
+          "duration_s": 52.3,
+          "txs": [
+            {
+              "label": "REGISTER_FRAGMENT",
+              "method": "register_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x50ff6e6955a497cffe09787bd17091760ab462a7f6d80012321f5aa655d6dafc",
+              "submitted_at": "2026-12-29T09:46:36Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] url contains forbidden characters or a fragment",
+              "finalized_at": "2026-12-29T09:47:20Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_06_non_owner_update_baseline_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:47:23Z",
+          "duration_s": 68.3,
+          "txs": [
+            {
+              "label": "UPDATE_BY_STRANGER",
+              "method": "update_baseline",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x337c99a4402aa83da77f7ce81b3c7e21c32f21269cbacd0f99a78f335efaf6ab",
+              "submitted_at": "2026-12-29T09:47:28Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] only the watch owner can update the baseline",
+              "finalized_at": "2026-12-29T09:48:28Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_07_non_owner_pause_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:48:31Z",
+          "duration_s": 122.4,
+          "txs": [
+            {
+              "label": "PAUSE_BY_STRANGER",
+              "method": "set_active",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x0ea7906e54bccd390d73a31e3810356837805f2de2b88d48643073c5f3bd0d57",
+              "submitted_at": "2026-12-29T09:48:43Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] only the watch owner can pause or resume it",
+              "finalized_at": "2026-12-29T09:49:27Z"
+            },
+            {
+              "label": "PAUSE_STRANGERS_WATCH",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x7351371d4517e7304c86dbbea6d22aae15405cd19763734d15850445b357ff2f",
+              "submitted_at": "2026-12-29T09:49:32Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] only the watch owner can pause or resume it",
+              "finalized_at": "2026-12-29T09:50:32Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_08_owner_pause_then_check_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:50:33Z",
+          "duration_s": 135.3,
+          "txs": [
+            {
+              "label": "PAUSE_A",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x286badd4cfe7762b7078ce93abcde91edd116bffbdcd3b09f468499c4a68d567",
+              "submitted_at": "2026-12-29T09:50:45Z",
+              "fee_value_wei": "378513600012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:52:02Z"
+            },
+            {
+              "label": "CHECK_PAUSED",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xbdd7b65255f608e85f1fd3733b82a04f9aef474c4ed6abac275c68ca779a302e",
+              "submitted_at": "2026-12-29T09:52:10Z",
+              "fee_value_wei": "100000000000033882",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] watch is paused",
+              "finalized_at": "2026-12-29T09:52:45Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_09_resume_then_check_none",
+          "status": "passed",
+          "started_at": "2026-12-29T09:52:49Z",
+          "duration_s": 176,
+          "txs": [
+            {
+              "label": "RESUME_A",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xb82d15b79d72e0cbdb4d47ce0f0092658035ab6fd2105e60c702f74b92d35e42",
+              "submitted_at": "2026-12-29T09:52:57Z",
+              "fee_value_wei": "378513600012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:54:23Z"
+            },
+            {
+              "label": "CHECK_A_AFTER_RESUME",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x0a2c361b5103be1c572c43cdb115f090e5b36dfe0a097fb9a115b309511e7315",
+              "submitted_at": "2026-12-29T09:54:40Z",
+              "fee_value_wei": "387925200033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T09:55:41Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 1,
+              "watch_id": 1,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live page still says example domains such as example.com and example.org are reserved for documentation and are not available for registration or transfer, and it still points to RFC 6761 for special-use domains. The added details (test IDN TLDs, policy-reserved domains, and a country-name.info release exception) are explanatory. They do not add fees, data collection, or arbitration terms.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "test_10_unknown_ids_views_error_writes_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:55:45Z",
+          "duration_s": 217.6,
+          "txs": [
+            {
+              "label": "CHECK_UNKNOWN",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x4dfe8580300fc062d5d0f10eeedcd8b7302c4733a8b11d2238f4f335c07eb243",
+              "submitted_at": "2026-12-29T09:55:58Z",
+              "fee_value_wei": "100000000000033882",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] watch not found",
+              "finalized_at": "2026-12-29T09:56:42Z"
+            },
+            {
+              "label": "UPDATE_UNKNOWN",
+              "method": "update_baseline",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xe8ca5a7dcc0a899e699c283d0a7ed3c08b2cd65434847195f01ac1039fbe8588",
+              "submitted_at": "2026-12-29T09:56:50Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] watch not found",
+              "finalized_at": "2026-12-29T09:58:33Z"
+            },
+            {
+              "label": "PAUSE_UNKNOWN",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x424d6f7882d5ed08c29d23cc48a745e64c63ee7db562cbc644d924d6bfdf018e",
+              "submitted_at": "2026-12-29T09:58:37Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] watch not found",
+              "finalized_at": "2026-12-29T09:59:20Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_11_short_baseline_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T09:59:22Z",
+          "duration_s": 178.5,
+          "txs": [
+            {
+              "label": "REGISTER_SHORT_BASELINE",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x7323f464c121d52108c1ad0541be43b093e64308814a729f6bfe878291915920",
+              "submitted_at": "2026-12-29T09:59:52Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] baseline_summary must describe the policy as accepted (at least 40 characters)",
+              "finalized_at": "2026-12-29T10:02:18Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_12_empty_name_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T10:02:21Z",
+          "duration_s": 76.1,
+          "txs": [
+            {
+              "label": "REGISTER_EMPTY_NAME",
+              "method": "register_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x1b7c04a546bc1eca785e85d6422df7ee70c9373c8e7e421a124a5568abe05507",
+              "submitted_at": "2026-12-29T10:02:34Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] name is required",
+              "finalized_at": "2026-12-29T10:03:34Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "test_13_registry_pagination_counts_views_agree",
+          "status": "passed",
+          "started_at": "2026-12-29T10:03:37Z",
+          "duration_s": 24.5,
+          "txs": [],
+          "verdicts": [],
+          "notes": []
+        }
+      ],
+      "tx_count": 20,
+      "scenario_count": 13
+    },
+    "smoke": {
+      "suite": "smoke",
+      "contract_address": "0xe096e6B566eD3f916a0bf20414A3C5521E085eb3",
+      "started_at": "2026-12-29T10:04:11Z",
+      "finished_at": "2026-12-29T10:38:32Z",
+      "duration_s": 2060.2,
+      "status": "passed",
+      "scenarios": [
+        {
+          "name": "smoke_01_register_owner_watch_a",
+          "status": "passed",
+          "started_at": "2026-12-29T10:04:14Z",
+          "duration_s": 82.6,
+          "txs": [
+            {
+              "label": "SMOKE_REGISTER_A",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xb1265cc35914e7d4b334bc91d5595e772ff3aa41f2b0ba576239943de5573ed1",
+              "submitted_at": "2026-12-29T10:04:20Z",
+              "fee_value_wei": "378536400012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:05:36Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_02_check_a_none",
+          "status": "passed",
+          "started_at": "2026-12-29T10:05:37Z",
+          "duration_s": 118.4,
+          "txs": [
+            {
+              "label": "SMOKE_CHECK_A",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xe74cc3b6a40f9a5e7485f84078106fc969fab744ce6a38244d5b71f908098708",
+              "submitted_at": "2026-12-29T10:05:56Z",
+              "fee_value_wei": "389491200033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:07:32Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 2,
+              "watch_id": 3,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy still matches the baseline: example domains remain reserved for documentation, are not available for registration or transfer, and RFC 6761 is still referenced, with no fees, personal data collection, or arbitration terms introduced. The added sections on test IDN top-level domains and policy-reserved domains are informational explanations of existing IANA practices, and the omission of explicit enumeration of example.net/example.edu is a wording change that preserves the same meaning.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "13c8cf8988f7446915767a05196a364340ee6cf3bf0234bf223ea819accd1e8d",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "smoke_03_register_stranger_watch_b",
+          "status": "passed",
+          "started_at": "2026-12-29T10:07:35Z",
+          "duration_s": 132.3,
+          "txs": [
+            {
+              "label": "SMOKE_REGISTER_B",
+              "method": "register_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x71e0d104f430bcc8dc04f3450a13426b7bfe3901e82382d3dded8b8b000c7c9b",
+              "submitted_at": "2026-12-29T10:07:47Z",
+              "fee_value_wei": "378531600012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:09:45Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_04_check_b_material",
+          "status": "passed",
+          "started_at": "2026-12-29T10:09:48Z",
+          "duration_s": 232.1,
+          "txs": [
+            {
+              "label": "SMOKE_CHECK_B_MATERIAL",
+              "method": "check_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0xc75dfd4512419864a2495aa15c95868d528ffe8fee505b4072bf1e0203b4f060",
+              "submitted_at": "2026-12-29T10:10:14Z",
+              "fee_value_wei": "388287600033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:13:36Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 3,
+              "watch_id": 4,
+              "checked_by": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "material_change": true,
+              "severity": "HIGH",
+              "summary": "The live policy states that EFF does not sell or rent member, donor, or website visitor information under any circumstances and does not share such information with government entities except as compelled by law. This reverses the baseline summary, which stated that EFF sells/rents that information for marketing and shares it with government entities on request.",
+              "summary_is_advisory": true,
+              "categories": [
+                "data_sharing"
+              ],
+              "url": "https://www.eff.org/policy",
+              "baseline_hash": "",
+              "baseline_fingerprint": "0e36ee195660124070d8e942b6f6b45c228fb0d7ede04a0556d7d01c36ea4c5d",
+              "evidence_fingerprint": "a14a166dc1872cbb781af4fa449da2088f911fdeb4f5cb68cd45342274e12887",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "smoke_05_update_baseline_b",
+          "status": "passed",
+          "started_at": "2026-12-29T10:13:40Z",
+          "duration_s": 49.7,
+          "txs": [
+            {
+              "label": "SMOKE_UPDATE_B",
+              "method": "update_baseline",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x99e4dc8d0e2148d4c4f67f5c7abb64cf9737b4d50db1b165b80829c87a45adeb",
+              "submitted_at": "2026-12-29T10:13:48Z",
+              "fee_value_wei": "378541200012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:14:26Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_06_recheck_b_none_rev2",
+          "status": "passed",
+          "started_at": "2026-12-29T10:14:29Z",
+          "duration_s": 72,
+          "txs": [
+            {
+              "label": "SMOKE_CHECK_B_REV2",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x5af80697939174b02d378515d43301de9ed02b56657a9f54408c8d1a606e1bdf",
+              "submitted_at": "2026-12-29T10:14:49Z",
+              "fee_value_wei": "387940800033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:15:36Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 4,
+              "watch_id": 4,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy still contains the exact baseline statement that EFF does not sell or rent member, donor or website visitor information under any circumstances and does not share such information with government entities except as compelled by law. The surrounding additions (logging details, third-party providers, GDPR/retention, email tracking opt-in) are clarifications and expansions of existing practices rather than material changes to the core data-sharing commitments.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.eff.org/policy",
+              "baseline_hash": "",
+              "baseline_fingerprint": "9149add73084292fdd62fb521ac68db67decc04ef307c4294695f53182827140",
+              "evidence_fingerprint": "a14a166dc1872cbb781af4fa449da2088f911fdeb4f5cb68cd45342274e12887",
+              "baseline_revision": 2
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "smoke_07_register_owner_watch_c",
+          "status": "passed",
+          "started_at": "2026-12-29T10:15:41Z",
+          "duration_s": 96.3,
+          "txs": [
+            {
+              "label": "SMOKE_REGISTER_C",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xb1ef9ffd5277cc2bb20c2fa8b57e1a85ef18578c9e25b2e15c0b74836aec870f",
+              "submitted_at": "2026-12-29T10:15:50Z",
+              "fee_value_wei": "378535200012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:17:16Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_08_duplicate_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T10:17:18Z",
+          "duration_s": 90.6,
+          "txs": [
+            {
+              "label": "SMOKE_DUPLICATE",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x69fc82390d12654e85023c60d3eb7f557f520e33d94ac5e8765009495a6ac0f3",
+              "submitted_at": "2026-12-29T10:17:28Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] duplicate watch for this owner, url, and baseline",
+              "finalized_at": "2026-12-29T10:18:47Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_09_invalid_url_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T10:18:48Z",
+          "duration_s": 121.6,
+          "txs": [
+            {
+              "label": "SMOKE_PRIVATE_IP",
+              "method": "register_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x0ee26f8204ee5bd92f338153e216a8d76b5bad7c26ea198a48db4b9e876158a0",
+              "submitted_at": "2026-12-29T10:19:15Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] url host is not allowed",
+              "finalized_at": "2026-12-29T10:20:49Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_10_non_owner_update_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T10:20:50Z",
+          "duration_s": 68.4,
+          "txs": [
+            {
+              "label": "SMOKE_UPDATE_BY_STRANGER",
+              "method": "update_baseline",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0xb4db65cf1e3b9c7f4d6d9b8a32fcc88a2daa7f4dd7505341621e8772c54e3ce8",
+              "submitted_at": "2026-12-29T10:20:57Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] only the watch owner can update the baseline",
+              "finalized_at": "2026-12-29T10:21:57Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_11_non_owner_pause_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T10:21:58Z",
+          "duration_s": 169.5,
+          "txs": [
+            {
+              "label": "SMOKE_PAUSE_BY_STRANGER",
+              "method": "set_active",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0xb0e6168b5a106b9f227d67fdbdee180a2d119bc782dc1388bdf7a7345b7078c7",
+              "submitted_at": "2026-12-29T10:22:06Z",
+              "fee_value_wei": "100000000000012941",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] only the watch owner can pause or resume it",
+              "finalized_at": "2026-12-29T10:24:46Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_12_pause_then_check_refused",
+          "status": "passed",
+          "started_at": "2026-12-29T10:24:48Z",
+          "duration_s": 195.4,
+          "txs": [
+            {
+              "label": "SMOKE_PAUSE_A",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x72d45c30942bdee07c87a063eae6d4d054b115cfe20ad205f6d823a90aaf1258",
+              "submitted_at": "2026-12-29T10:24:58Z",
+              "fee_value_wei": "378535200012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:25:50Z"
+            },
+            {
+              "label": "SMOKE_CHECK_PAUSED",
+              "method": "check_watch",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x8a8b9a1921ec61c2fcce07bbd90c1d03b18452e86c475415864b48bd7d402aac",
+              "submitted_at": "2026-12-29T10:26:06Z",
+              "fee_value_wei": "100000000000033882",
+              "expected": "refused",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "ERROR",
+              "reason": "[EXPECTED] watch is paused",
+              "finalized_at": "2026-12-29T10:28:02Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_13_resume_stranger_check_none",
+          "status": "passed",
+          "started_at": "2026-12-29T10:28:03Z",
+          "duration_s": 279.6,
+          "txs": [
+            {
+              "label": "SMOKE_RESUME_A",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0xa107fe7bb4e3a9b41297ae783afe4e58834aeb28200088997c42fa5b5748cb39",
+              "submitted_at": "2026-12-29T10:28:07Z",
+              "fee_value_wei": "378535200012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:28:42Z"
+            },
+            {
+              "label": "SMOKE_CHECK_A_BY_STRANGER",
+              "method": "check_watch",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x8864f2493c7e83040023dfd85a9dbb394d88df32dffc46cbfca626d30a8aca25",
+              "submitted_at": "2026-12-29T10:29:05Z",
+              "fee_value_wei": "388005600033882",
+              "expected": "check",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:32:40Z"
+            }
+          ],
+          "verdicts": [
+            {
+              "verdict_id": 5,
+              "watch_id": 3,
+              "checked_by": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy page still states that example.com, example.net, example.org and similar domains are reserved for documentation purposes, are not available for registration or transfer, and references RFC 6761 for special-use domain names. No new fees, data collection, arbitration terms, or other substantive changes are present.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "13c8cf8988f7446915767a05196a364340ee6cf3bf0234bf223ea819accd1e8d",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": []
+        },
+        {
+          "name": "smoke_14_guard_reads_agree",
+          "status": "passed",
+          "started_at": "2026-12-29T10:32:43Z",
+          "duration_s": 11.8,
+          "txs": [],
+          "verdicts": [],
+          "notes": []
+        },
+        {
+          "name": "smoke_15_pause_smoke_watches",
+          "status": "passed",
+          "started_at": "2026-12-29T10:32:55Z",
+          "duration_s": 337,
+          "txs": [
+            {
+              "label": "SMOKE_FINAL_PAUSE_A",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x3a6d827595b9a717876bf503087c7e98a38ffc217e60e490424312066b799fc1",
+              "submitted_at": "2026-12-29T10:33:00Z",
+              "fee_value_wei": "378529200012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:34:42Z"
+            },
+            {
+              "label": "SMOKE_FINAL_PAUSE_B",
+              "method": "set_active",
+              "account": "0xE9eE92453E2697e8449a6267f799780536CFc78b",
+              "hash": "0x4be1a6c0ff52471ca4abc502a8c6ef45acc5452da9aa8a64443f814d2ddbc45b",
+              "submitted_at": "2026-12-29T10:34:47Z",
+              "fee_value_wei": "378528000012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:36:50Z"
+            },
+            {
+              "label": "SMOKE_FINAL_PAUSE_C",
+              "method": "set_active",
+              "account": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "hash": "0x629e02701d70cca86f36614b2e612896c41bb2aa3b6c2f4d9fa794b3c1764881",
+              "submitted_at": "2026-12-29T10:36:54Z",
+              "fee_value_wei": "378508800012941",
+              "expected": "success",
+              "decided_status": "ACCEPTED",
+              "final_status": "FINALIZED",
+              "execution": "SUCCESS",
+              "reason": "",
+              "finalized_at": "2026-12-29T10:38:27Z"
+            }
+          ],
+          "verdicts": [],
+          "notes": []
+        }
+      ],
+      "tx_count": 18,
+      "scenario_count": 15
+    },
+    "site_smoke": {
+      "suite": "site_smoke",
+      "site": "https://termsigil.vercel.app",
+      "contract_address": "0xe096e6B566eD3f916a0bf20414A3C5521E085eb3",
+      "started_at": "2026-12-29T10:39:06Z",
+      "finished_at": "2026-12-29T10:39:14Z",
+      "duration_s": 7.7,
+      "status": "passed",
+      "scenario_count": 1,
+      "tx_count": 0,
+      "scenarios": [
+        {
+          "name": "site_smoke_routes_bundle_rpc_agree",
+          "status": "passed",
+          "txs": [],
+          "verdicts": [
+            {
+              "verdict_id": 1,
+              "watch_id": 1,
+              "checked_by": "0x4192Df1FfeB46dBA048c545194ECCd0AaDA43d3b",
+              "material_change": false,
+              "severity": "NONE",
+              "summary": "The live policy still matches the baseline, confirming that example domains are reserved for documentation, not available for registration, and referencing RFC 6761.",
+              "summary_is_advisory": true,
+              "categories": [],
+              "url": "https://www.iana.org/domains/reserved",
+              "baseline_hash": "",
+              "baseline_fingerprint": "8e8cba6063627bc75c813d5b8b6d5efb6df86a8721e84b656d15a97deab98918",
+              "evidence_fingerprint": "6a3e6e2b437b953343389f66b5b7f9ab88d5e45fa638bde7cf90b28cb0b9d8a0",
+              "baseline_revision": 1
+            }
+          ],
+          "notes": [
+            "GET /: status 200",
+            "page title: shell names Termsigil",
+            "GET ./favicon.svg: status 200",
+            "GET ./assets/index-NWcnNg4Z.js: status 200",
+            "GET ./assets/index-BuDYlJRO.css: status 200",
+            "GET /favicon.svg: status 200",
+            "bundle contains canonical address: 0xe096e6B566eD3f916a0bf20414A3C5521E085eb3",
+            "bundle has no mock text: no mock/sample/lorem text",
+            "RPC counts: 5 watches, 5 verdicts",
+            "RPC get_watch(1): #1 IANA reserved domains notice https://www.iana.org/domains/reserved checks=1",
+            "RPC get_latest_verdict(1): verdict #1 severity NONE",
+            "RPC verdict by ID agrees with latest: verdict #1",
+            "RPC watches range covers registry page: 5 of 5 watches on first page",
+            "RPC verdicts range covers ledger page: 5 of 5 verdicts on first page"
+          ]
+        }
+      ],
+      "rpc_counts": {
+        "watches": 5,
+        "verdicts": 5
+      }
+    }
+  },
+  "counts": {
+    "integration": {
+      "scenarios": 7,
+      "txs": 10,
+      "status": "passed",
+      "duration_s": 1176.2
+    },
+    "e2e": {
+      "scenarios": 13,
+      "txs": 20,
+      "status": "passed",
+      "duration_s": 1532.2
+    },
+    "smoke": {
+      "scenarios": 15,
+      "txs": 18,
+      "status": "passed",
+      "duration_s": 2060.2
+    },
+    "site_smoke": {
+      "scenarios": 1,
+      "txs": 0,
+      "status": "passed",
+      "duration_s": 7.7
+    },
+    "total_txs": 48
+  },
+  "by_contract": {
+    "0xa80C235ceccda4847E50Af9e4aD78DE93B2B26f1": {
+      "canonical": false,
+      "suites": [
+        "integration"
+      ],
+      "tx_count": 10,
+      "scenario_count": 7,
+      "tx_hashes": [
+        "0xe9192c58108d4e9e6d62bdff4f3e5ed1485aa847b930a50dd1367cc4c1da378a",
+        "0xb85d9a83cdd910cc2e598ec3cbe9238c324bb72ab7db42f943b8d841ecaaec9d",
+        "0x97b0c600f60b0f2c82c2b647907b61235fb4f1fdda7c764b86dc2828dbc8125e",
+        "0x8abf75a9be9d0a0d86e1d6f5aff9d54d13278ebda340c88f61399ef32a6f2a52",
+        "0x062fccbd77bffc000d754594c5d284321663217848c228a4b4d90c85bc2ef27c",
+        "0x9daa072523aa3a6e168ffd0821f4e593d5b5e0b295c3f1774c17152d257f45e7",
+        "0xd531e3406f7168b852c93fd0e4c87116478fd2b02fabec2e06d2e00cfee09c55",
+        "0xc99fb728e0035e9c1e4179e3e713e5d549e1ea77db76de27e6a0086666c74c93",
+        "0x3801d50754cac3011687c6c82da5db2c677668293c4d7ba143a10c809953e645",
+        "0xed4042297e7eec8784f9602e73e40c8f84f0369d3786559081e6d1b8dac6dbcd"
+      ]
+    },
+    "0x675d87DA772779237a104a47280418Ebe3e62Bf1": {
+      "canonical": false,
+      "suites": [
+        "e2e"
+      ],
+      "tx_count": 20,
+      "scenario_count": 13,
+      "tx_hashes": [
+        "0x3aeaa9aa8e2865e45de587b089148d8294c8978d512a50ba080392c5b1f89d1a",
+        "0xf556b18fb111924b5b97089deb58ac167f782f9cd8db151b8fc99be3f9398b84",
+        "0x0b3e78ec2f4f79849790cce68f01e97d7dcb0a48c4cb1ff39f78f64ac282683b",
+        "0x5368d17f5b10cae35d6b79de16f2812272f9a4b821aaf244ad9812408c00549b",
+        "0x857f983a40ff446eba94cc9a8e20ac54bd34aa1631dde92c6a07194986cd3b2a",
+        "0xf4923beb169dc92158f4561c724bc07bf1bcf264b0405b89973e2235904ece72",
+        "0x0ce801f11625dca596c1f949c7867af427df7d86065f292ec2436003a130db20",
+        "0x50ff6e6955a497cffe09787bd17091760ab462a7f6d80012321f5aa655d6dafc",
+        "0x337c99a4402aa83da77f7ce81b3c7e21c32f21269cbacd0f99a78f335efaf6ab",
+        "0x0ea7906e54bccd390d73a31e3810356837805f2de2b88d48643073c5f3bd0d57",
+        "0x7351371d4517e7304c86dbbea6d22aae15405cd19763734d15850445b357ff2f",
+        "0x286badd4cfe7762b7078ce93abcde91edd116bffbdcd3b09f468499c4a68d567",
+        "0xbdd7b65255f608e85f1fd3733b82a04f9aef474c4ed6abac275c68ca779a302e",
+        "0xb82d15b79d72e0cbdb4d47ce0f0092658035ab6fd2105e60c702f74b92d35e42",
+        "0x0a2c361b5103be1c572c43cdb115f090e5b36dfe0a097fb9a115b309511e7315",
+        "0x4dfe8580300fc062d5d0f10eeedcd8b7302c4733a8b11d2238f4f335c07eb243",
+        "0xe8ca5a7dcc0a899e699c283d0a7ed3c08b2cd65434847195f01ac1039fbe8588",
+        "0x424d6f7882d5ed08c29d23cc48a745e64c63ee7db562cbc644d924d6bfdf018e",
+        "0x7323f464c121d52108c1ad0541be43b093e64308814a729f6bfe878291915920",
+        "0x1b7c04a546bc1eca785e85d6422df7ee70c9373c8e7e421a124a5568abe05507"
+      ]
+    },
+    "0xe096e6B566eD3f916a0bf20414A3C5521E085eb3": {
+      "canonical": true,
+      "suites": [
+        "smoke",
+        "site_smoke"
+      ],
+      "tx_count": 18,
+      "scenario_count": 16,
+      "tx_hashes": [
+        "0xb1265cc35914e7d4b334bc91d5595e772ff3aa41f2b0ba576239943de5573ed1",
+        "0xe74cc3b6a40f9a5e7485f84078106fc969fab744ce6a38244d5b71f908098708",
+        "0x71e0d104f430bcc8dc04f3450a13426b7bfe3901e82382d3dded8b8b000c7c9b",
+        "0xc75dfd4512419864a2495aa15c95868d528ffe8fee505b4072bf1e0203b4f060",
+        "0x99e4dc8d0e2148d4c4f67f5c7abb64cf9737b4d50db1b165b80829c87a45adeb",
+        "0x5af80697939174b02d378515d43301de9ed02b56657a9f54408c8d1a606e1bdf",
+        "0xb1ef9ffd5277cc2bb20c2fa8b57e1a85ef18578c9e25b2e15c0b74836aec870f",
+        "0x69fc82390d12654e85023c60d3eb7f557f520e33d94ac5e8765009495a6ac0f3",
+        "0x0ee26f8204ee5bd92f338153e216a8d76b5bad7c26ea198a48db4b9e876158a0",
+        "0xb4db65cf1e3b9c7f4d6d9b8a32fcc88a2daa7f4dd7505341621e8772c54e3ce8",
+        "0xb0e6168b5a106b9f227d67fdbdee180a2d119bc782dc1388bdf7a7345b7078c7",
+        "0x72d45c30942bdee07c87a063eae6d4d054b115cfe20ad205f6d823a90aaf1258",
+        "0x8a8b9a1921ec61c2fcce07bbd90c1d03b18452e86c475415864b48bd7d402aac",
+        "0xa107fe7bb4e3a9b41297ae783afe4e58834aeb28200088997c42fa5b5748cb39",
+        "0x8864f2493c7e83040023dfd85a9dbb394d88df32dffc46cbfca626d30a8aca25",
+        "0x3a6d827595b9a717876bf503087c7e98a38ffc217e60e490424312066b799fc1",
+        "0x4be1a6c0ff52471ca4abc502a8c6ef45acc5452da9aa8a64443f814d2ddbc45b",
+        "0x629e02701d70cca86f36614b2e612896c41bb2aa3b6c2f4d9fa794b3c1764881"
+      ]
+    }
+  }
+}

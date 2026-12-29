@@ -68,7 +68,14 @@ as success; the exact record is read back by ID after finalization.
 
 ## Tests
 
-Four explicit suites (2026-12-29):
+Numbered live scenarios, not one journey — and canonical vs fresh-deploy
+evidence kept distinct (`evidence.json` indexes every run `by_contract`):
+integration/e2e deploy fresh contracts for isolation; the wallet smoke
+runs on the canonical contract the explorer shows. Two dedicated test
+wallets (owner + stranger, keys outside the repo). Every live write asserts
+ACCEPTED -> FINALIZED; refusals assert execution failure with the
+`[EXPECTED]` reason and state unchanged; every verdict is read back by
+`verdict_id`. Full hashes/verdicts/timestamps/durations in `evidence.json`.
 
 - `genvm-lint check contracts/termsigil.py` clean (`ok:true`, 17 methods).
 - Direct (`tests/direct/`): **72 passed** — core state/check/validator,
@@ -79,30 +86,45 @@ Four explicit suites (2026-12-29):
   credential/fragment/control-char URL tricks; duplicate collisions;
   unauthorized update/pause; checker privilege-escalation; cross-selection;
   validator severity/category disagreement. Direct+adversarial: 121 total.
-- Integration (`tests/integration/`): **1 passed live on StudioNet** —
-  fresh deploy `0xe077958C44C23BB1D49E1E31F24771e6d2e9A40A`, register +
-  check + read-back by `verdict_id` (verdict 1: NONE), every tx ACCEPTED ->
-  FINALIZED. Check tx
-  `0x0fc8cd290aa19558558b7a7d4547babb6dd524fc03982257a0e8f2780e33fd3a`.
-  (Earlier GLSim run with mocks disclosed as mocked.)
-- E2E (`tests/e2e/`): **1 passed live on StudioNet** — full journey on
-  fresh contract `0x28b017983a4C6D1E4DEfDd21D21fA7a3e8E256fB`: register
-  real IANA watch, check (verdict 1 NONE), guard read path, owner baseline
-  update archiving revision 1, re-check (verdict 2 NONE, revision 2) read
-  by ID. Re-check tx
-  `0x5491fe483c8f481fa59df58ea9c89eb4b4a869274a41495fce46f9ee6988fa3b`.
+- Integration (`tests/integration/`, fresh deploy
+  `0xa80C235ceccda4847E50Af9e4aD78DE93B2B26f1`): **7 numbered scenarios,
+  10 tx, 19m36s, live** — NONE verdict; material **HIGH [data_sharing]**
+  verdict (EFF policy vs baseline claiming data sale the live policy
+  explicitly prohibits; check tx
+  `0x062fccbd77bffc000d754594c5d284321663217848c228a4b4d90c85bc2ef27c`);
+  baseline update -> NONE at rev 2 with rev 1 archived; stranger check
+  attributed; guard/pagination agreement; concurrent two-wallet checks
+  with no cross-selection.
+- E2E (`tests/e2e/`, fresh deploy
+  `0x675d87DA772779237a104a47280418Ebe3e62Bf1`): **13 numbered scenarios,
+  20 tx, 25m32s, live** — 3 watches / 2 owners; duplicate, private-IP,
+  credential, fragment, non-owner update/pause, check-paused, unknown-ID,
+  short-baseline, empty-name refusals all proven on-chain; pause/resume
+  check NONE; pagination/counts/views agree.
+- Wallet smoke (`scripts/smoke.py`, **canonical contract**): **15 numbered
+  scenarios, 18 canonical tx, 34m20s, live** — watches #3-#5 across two
+  owners (existing watches untouched), NONE + material **HIGH
+  [data_sharing]** verdict #3 (check tx
+  `0xc75dfd4512419864a2495aa15c95868d528ffe8fee505b4072bf1e0203b4f060`),
+  baseline update/re-check NONE rev 2, five refusals on canonical,
+  resume + stranger check, guard reads (registry 5 watches / 5 verdicts),
+  smoke watches paused at the end.
+- Site smoke (`npm run smoke:live`): **14 checks passed** — deployed shell/
+  assets/favicon 200, bundle contains canonical address, no mock text, RPC
+  reads agree with the UI's data. Frontend: **18/18 rule tests**,
+  typecheck + production build clean.
 - Commands: `GENVM_VERSION=v0.6.0-rc14 pytest tests/direct/ tests/adversarial/ -q`;
   `gltest tests/integration/ -v -s --network studionet`;
-  `gltest tests/e2e/ -v -s --network studionet`; `npm run test:frontend`.
-  CI runs lint + direct + adversarial + frontend; live suites are manual
-  (fee-bearing), signing with the dedicated test wallet from a key file
-  outside the repo.
+  `gltest tests/e2e/ -v -s --network studionet`; `python scripts/smoke.py`;
+  `npm run smoke:live`; `npm run test:frontend`. CI
+  (`.github/workflows/ci.yml`) runs lint + direct + adversarial + frontend;
+  live/smoke workflows are prepared (`live.yml`, `smoke.yml`, manual
+  dispatch, secret-gated) and run manually until added on GitHub.
 - Real-wallet e2e: dedicated faucet-funded test wallet deployed the
   canonical contract via the frontend's genlayer-js write path, registered
   a real watch, ran a check ACCEPTED -> FINALIZED, read verdict #1 back by
-  ID. Frontend build/typecheck clean, 13/13 rule unit tests, 28/28
-  headless-browser checks against the live contract, zero console errors.
-  Browser-extension signing still needs one manual cycle — stated plainly.
+  ID. Browser-extension signing still needs one manual cycle — stated
+  plainly.
 
 ## Live on Studionet
 
@@ -122,7 +144,10 @@ verdict #1: material_change=false, severity NONE, read back by
 | `contracts/termsigil.py` | The Intelligent Contract |
 | `src/` | React + Vite + TypeScript app, hash routing, no mock data |
 | `tests/direct/`, `tests/adversarial/` | Offline direct-mode suites (72 + 49) |
-| `tests/integration/`, `tests/e2e/` | Live StudioNet suites (method-level + full journey) |
+| `tests/integration/`, `tests/e2e/` | Numbered live suites on fresh deployments (7 judgment + 13 guard scenarios) |
+| `scripts/smoke.py` | Canonical live suite: 15 numbered scenarios on the pinned contract |
+| `scripts/smoke-live.mjs` | Live-site smoke (`npm run smoke:live`) |
+| `evidence.json` | Per-run tx ledger, indexed by contract (canonical vs fresh-deploy) |
 | `tests/conftest.py`, `tests/live_support.py` | Shared fixtures / live helpers |
 | `.github/workflows/ci.yml`, `requirements.txt` | CI: lint + direct + adversarial + frontend |
 | `scripts/record-address.mjs` | Records the deployed address everywhere it lives |

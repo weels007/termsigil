@@ -22,7 +22,9 @@
     "record-address": "node scripts/record-address.mjs",
     "studionet": "node scripts/studionet.mjs",
     "test:frontend": "node frontend-tests/rules.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke:live": "node scripts/smoke-live.mjs",
+    "smoke:wallet": "python3 scripts/smoke.py"
   },
   "type": "module",
   "version": "1.0.0"
