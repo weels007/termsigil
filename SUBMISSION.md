@@ -115,7 +115,7 @@ checked by wallets before signature
 
 **Evidence links**
 
-- Live app: [[PLACEHOLDER: hosted app URL]]
+- Live app: https://weels007.github.io/termsigil/
 - Public GitHub repo: https://github.com/weels007/termsigil
 - Contract source: https://github.com/weels007/termsigil/blob/main/contracts/termsigil.py
 - Deployed contract: https://explorer-studio.genlayer.com/address/0xe096e6B566eD3f916a0bf20414A3C5521E085eb3
@@ -129,8 +129,7 @@ owner-supplied accepted terms, fingerprint-committed at registration.
 
 ## Pre-submit checklist
 
-- [ ] Publish public GitHub repo under weels007.
-- [ ] Host the app; verify it loads publicly and reads the live contract.
+- [x] Publish public GitHub repo under weels007.
+- [x] Host the app; verify it loads publicly and reads the live contract.
 - [ ] One manual browser-wallet register/check cycle in the hosted app.
-- [ ] Fill evidence placeholders; Bolt approves final submit (1 of 2
-      weekly builder slots).
+- [ ] Bolt approves final submit (1 of 2 weekly builder slots).
